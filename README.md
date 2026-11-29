@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.gif" width="128" alt="Chest Tracker Plus icon"></p>
+<p align="center"><img src="assets/banner.gif" alt="Chest Tracker Plus: search an item by name and find its chest"></p>
 
 # Chest Tracker Plus
 
