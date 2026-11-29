@@ -9,7 +9,7 @@
 ## 🚀 Quick start
 1. Install [Fabric API](https://modrinth.com/mod/fabric-api), [YACL](https://modrinth.com/mod/yacl) and this mod. Remove the original Chest Tracker.
 2. Open your chests as you play, or have an operator run `/chesttracker scan new` to record every container in the world at once.
-3. Press **`** (the key below Esc), type an item name and see where it is.
+3. Press the `` ` `` key (below Esc), type an item name and see where it is.
 
 ## ⚖️ Port vs. Plus
 
@@ -97,7 +97,7 @@ The saved scan lives in `<world>/chesttrackermelhor/containers.dat`.
 ### 🚀 Começo rápido
 1. Instale a Fabric API, o YACL e este mod. Remova o Chest Tracker original.
 2. Abra seus baús enquanto joga, ou peça para um operador rodar `/chesttracker scan new` para registrar todos os containers do mundo de uma vez.
-3. Aperte **`** (a tecla abaixo do Esc), digite o nome de um item e veja onde ele está.
+3. Aperte a tecla `` ` `` (abaixo do Esc), digite o nome de um item e veja onde ele está.
 
 ### 🔎 Varredura de todos os containers do mundo
 - **`/chesttracker scan new`** (operadores) lê todos os baús, barris e shulker boxes do Overworld, Nether, End e dimensões de mods, direto do mundo salvo, sem carregar chunks.
