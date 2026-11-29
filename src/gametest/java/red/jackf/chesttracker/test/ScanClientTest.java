@@ -84,6 +84,10 @@ public class ScanClientTest implements FabricClientGameTest {
             GalleryShots.run(context, Path.of(System.getenv("CTM_GALLERY")));
             return;
         }
+        if (System.getenv("CTM_VIDEO") != null) {
+            VideoShots.run(context, Path.of(System.getenv("CTM_VIDEO")));
+            return;
+        }
         LOGGER.info("RESULT singleplayer start");
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();

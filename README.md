@@ -86,6 +86,9 @@ The saved scan lives in `<world>/chesttrackermelhor/containers.dat`.
 - On 1.21.9 the waypoint shows as a column through walls, without the textured beacon beam.
 </details>
 
+## 🗂️ Versions
+The `main` branch is Minecraft 26.3. Every other supported version has its own branch with the same features: `26.2`, `26.1.2`, `26.1.1`, `26.1`, `1.21.11`, `1.21.10`, `1.21.9`, `1.21.8`, `1.21.7`, `1.21.6` and `1.21.5`. The jars are on [Modrinth](https://modrinth.com/mod/chest-tracker-plus/versions) and in the [GitHub releases](https://github.com/BRUNOXUU/ChestTracker-Plus/releases).
+
 ## 📜 Credits
 - Original mod: **JackFred**. Unofficial port: **ponuing**. Changes in this fork: **BRUNU**.
 - Embeds [Where Is It](https://modrinth.com/mod/where-is-it-port), JackFredLib and [Searchables](https://modrinth.com/mod/searchables).

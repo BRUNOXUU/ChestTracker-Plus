@@ -75,6 +75,11 @@ final class GalleryShots {
                 place(level, oresA, Blocks.CHEST.defaultBlockState(), "Ores", Items.DIAMOND, 12);
                 place(level, oresB, Blocks.CHEST.defaultBlockState(), "Ores", Items.GOLD_INGOT, 40);
                 place(level, buried, Blocks.CHEST.defaultBlockState(), "Ores", Items.EMERALD, 9);
+                // cobblestone spread over several chests, the largest amount the farthest away
+                place(level, new BlockPos(-4, ground, 4), Blocks.CHEST.defaultBlockState(), "Stone", Items.COBBLESTONE, 64);
+                place(level, new BlockPos(-6, ground, 4), Blocks.CHEST.defaultBlockState(), "Stone", Items.COBBLESTONE, 320);
+                place(level, new BlockPos(-8, ground, 4), Blocks.CHEST.defaultBlockState(), "Stone", Items.COBBLESTONE, 960);
+                place(level, new BlockPos(-10, ground, 4), Blocks.CHEST.defaultBlockState(), "Stone", Items.COBBLESTONE, 1728);
             });
             // bury one chest under a small stone hill
             server.runCommand("fill 16 %d 0 24 %d 8 minecraft:stone replace minecraft:air".formatted(ground, ground + 6));
@@ -110,6 +115,27 @@ final class GalleryShots {
             context.setScreen(() -> null);
             context.waitTicks(5);
 
+            // 6. the containers holding the most of an item, and marking the largest
+            context.setScreen(() -> new ChestTrackerScreen(null));
+            context.waitForScreen(ChestTrackerScreen.class);
+            context.waitTicks(5);
+            ContainerTagListWidget stoneTags = context.computeOnClient(mc -> mc.gui.screen().children().stream()
+                    .filter(ContainerTagListWidget.class::isInstance).map(ContainerTagListWidget.class::cast).findFirst().orElseThrow());
+            context.runOnClient(mc -> stoneTags.select("stone"));
+            context.waitTicks(5);
+            hoverFirstItem(context);
+            screenShot(context, output, "6-most-items");
+            context.runOnClient(mc -> {
+                ItemListWidget list = itemList(mc);
+                mc.gui.screen().mouseClicked(new MouseButtonEvent(list.getX() + 9, list.getY() + 9,
+                        new MouseButtonInfo(InputConstants.MOUSE_BUTTON_RIGHT, 0)), false);
+            });
+            context.waitTicks(3);
+            screenShot(context, output, "7-mark-the-one-with-most");
+            context.runOnClient(mc -> stoneTags.select(null));
+            context.setScreen(() -> null);
+            context.waitTicks(5);
+
             context.runOnClient(mc -> hideHud(mc, true));
 
             // 3. a waypoint beam over a chest
@@ -120,6 +146,7 @@ final class GalleryShots {
             context.runOnClient(mc -> mc.player.setXRot(mc.player.getXRot() - 22f));
             context.waitTicks(10);
             shot(context, output, "3-waypoint-beam");
+            sequence(context, output, "beam");
             context.runOnClient(mc -> Waypoints.clear());
 
             // 4. a buried chest, seen through the hill
@@ -157,11 +184,12 @@ final class GalleryShots {
             context.runOnClient(mc -> mc.player.setXRot(mc.player.getXRot() - 10f));
             context.waitTicks(5);
             shot(context, output, "5-left-click-highlight");
+            sequence(context, output, "highlight");
             context.runOnClient(mc -> hideHud(mc, false));
         }
     }
 
-    private static void hideHud(net.minecraft.client.Minecraft mc, boolean hidden) {
+    static void hideHud(net.minecraft.client.Minecraft mc, boolean hidden) {
         if (mc.gui.hud.isHidden() != hidden) mc.gui.hud.toggle();
     }
 
@@ -175,7 +203,7 @@ final class GalleryShots {
         context.waitTicks(3);
     }
 
-    private static ItemListWidget itemList(net.minecraft.client.Minecraft mc) {
+    static ItemListWidget itemList(net.minecraft.client.Minecraft mc) {
         return mc.gui.screen().children().stream().filter(ItemListWidget.class::isInstance).map(ItemListWidget.class::cast).findFirst().orElseThrow();
     }
 
@@ -184,15 +212,32 @@ final class GalleryShots {
         context.takeScreenshot(TestScreenshotOptions.of(name).withDestinationDir(output).disableCounterPrefix());
     }
 
+    /**
+     * Frames for an animated GIF: one every 2 ticks for 40 ticks, a whole cycle of the beam and of the highlight
+     * pulse, so the GIF loops without a jump.
+     */
+    private static void sequence(ClientGameTestContext context, Path output, String name) {
+        Path frames = output.resolve("frames");
+        for (int i = 0; i < 20; i++) {
+            context.takeScreenshot(TestScreenshotOptions.of("%s-%02d".formatted(name, i)).withSize(640, 360).withDestinationDir(frames).disableCounterPrefix());
+            context.waitTicks(2);
+        }
+    }
+
     private static void shot(ClientGameTestContext context, Path output, String name) {
         context.takeScreenshot(TestScreenshotOptions.of(name).withSize(WIDTH, HEIGHT).withDestinationDir(output).disableCounterPrefix());
     }
 
-    private static void place(ServerLevel level, BlockPos pos, BlockState state, String name, Item item, int count) {
+    static void place(ServerLevel level, BlockPos pos, BlockState state, String name, Item item, int count) {
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
         var blockEntity = (BaseContainerBlockEntity) level.getBlockEntity(pos);
         blockEntity.applyComponents(DataComponentMap.builder().set(DataComponents.CUSTOM_NAME, Component.literal(name)).build(), DataComponentPatch.EMPTY);
-        ((Container) blockEntity).setItem(0, new ItemStack(item, count));
+        // larger amounts are spread over full stacks, as a player would store them
+        for (int slot = 0; count > 0; slot++) {
+            int stack = Math.min(count, item.getDefaultMaxStackSize());
+            ((Container) blockEntity).setItem(slot, new ItemStack(item, stack));
+            count -= stack;
+        }
         blockEntity.setChanged();
     }
 }

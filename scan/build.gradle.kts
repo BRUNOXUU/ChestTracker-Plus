@@ -2,7 +2,7 @@ plugins {
     id("net.fabricmc.fabric-loom")
 }
 
-version = "1.1.0+26.3"
+version = "1.1.0+${property("minecraft_version")}"
 group = property("maven_group")!!
 
 base {
@@ -16,6 +16,7 @@ java {
 
 repositories {
     mavenCentral()
+    maven("https://libraries.minecraft.net/")
 }
 
 dependencies {
@@ -26,7 +27,7 @@ dependencies {
 
 tasks.withType<ProcessResources>().configureEach {
     filesMatching("fabric.mod.json") {
-        expand(mapOf("version" to version))
+        expand(mapOf("version" to version, "minecraft" to (project.findProperty("ctp_minecraft_range") ?: ">=${project.property("minecraft_version")}")))
     }
 }
 
