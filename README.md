@@ -6,6 +6,9 @@
 
 > ✅ **Works on any server, singleplayer or multiplayer.** The mod only needs to be on the server for the world scan commands.
 
+## 🎬 See it in action
+[![Chest Tracker Plus on YouTube](https://img.youtube.com/vi/TVq9Fyx_OPg/maxresdefault.jpg)](https://www.youtube.com/watch?v=TVq9Fyx_OPg)
+
 ## 🚀 Quick start
 1. Install [Fabric API](https://modrinth.com/mod/fabric-api), [YACL](https://modrinth.com/mod/yacl) and this mod. Remove the original Chest Tracker.
 2. Open your chests as you play, or have an operator run `/chesttracker scan new` to record every container in the world at once.
@@ -93,6 +96,8 @@ The saved scan lives in `<world>/chesttrackermelhor/containers.dat`.
 **Ache qualquer item do seu mundo em segundos.** O Chest Tracker Plus é um fork do [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) para Minecraft 26.3, que continua o [Chest Tracker](https://modrinth.com/mod/chest-tracker) original do JackFred. Tudo que o port faz continua funcionando, e este fork acrescenta muito mais.
 
 > ✅ **Funciona em qualquer servidor, no singleplayer ou no multiplayer.** O mod só precisa estar no servidor para os comandos de varredura do mundo.
+
+🎬 [Veja o mod funcionando no YouTube](https://www.youtube.com/watch?v=TVq9Fyx_OPg).
 
 ### 🚀 Começo rápido
 1. Instale a Fabric API, o YACL e este mod. Remova o Chest Tracker original.
