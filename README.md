@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.gif" width="128" alt="Chest Tracker Plus icon"></p>
+
 # Chest Tracker Plus
 
 **A fork of [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) for Minecraft 26.3**, which itself continues JackFred's original [Chest Tracker](https://modrinth.com/mod/chest-tracker). Everything the port does still works. This fork adds a world-wide container scan, named container groups, item distances and waypoints.
