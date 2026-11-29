@@ -2,7 +2,28 @@
 
 ![Fabric](https://img.shields.io/badge/loader-Fabric-dbd0b4) ![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-62b47a) ![Client and server](https://img.shields.io/badge/side-client%20%2B%20optional%20server-5b8def) ![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue) [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/BRUNOXUU/ChestTracker-Plus)
 
-**Find any item in your world in seconds.** Chest Tracker Plus is a fork of [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) for Minecraft 26.3, which continues JackFred's original [Chest Tracker](https://modrinth.com/mod/chest-tracker). Everything the port does still works, and this fork adds:
+**Find any item in your world in seconds.** Chest Tracker Plus is a fork of [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) for Minecraft 26.3, which continues JackFred's original [Chest Tracker](https://modrinth.com/mod/chest-tracker). Everything the port does still works, and this fork adds a lot more.
+
+> ✅ **Works on any server, singleplayer or multiplayer.** The mod only needs to be on the server for the world scan commands.
+
+## 🚀 Quick start
+1. Install [Fabric API](https://modrinth.com/mod/fabric-api), [YACL](https://modrinth.com/mod/yacl) and this mod. Remove the original Chest Tracker.
+2. Open your chests as you play, or have an operator run `/chesttracker scan new` to record every container in the world at once.
+3. Press **`** (the key below Esc), type an item name and see where it is.
+
+## ⚖️ Port vs. Plus
+
+| | Chest Tracker (port) | **Chest Tracker Plus** |
+|---|:---:|:---:|
+| Remembers the containers you open | ✅ | ✅ |
+| Searches items by name | ✅ | ✅ |
+| Scans every container in the world at once | ❌ | ✅ |
+| Groups chests by name | ❌ | ✅ |
+| Shows the distance to the nearest container | ❌ | ✅ |
+| Lists the containers holding the most of an item | ❌ | ✅ |
+| Waypoint beam visible through walls | ❌ | ✅ |
+| Lights up every container on left click | ❌ | ✅ |
+| 10 day memory lifetime | ❌ | ✅ |
 
 ## 🔎 Scan every container in the world
 - **`/chesttracker scan new`** (operators) reads every chest, barrel and shulker box in the Overworld, the Nether, the End and modded dimensions, straight from the saved world, without loading chunks.
@@ -69,7 +90,14 @@ The saved scan lives in `<world>/chesttrackermelhor/containers.dat`.
 <details>
 <summary><b>🇧🇷 Em português</b></summary>
 
-**Ache qualquer item do seu mundo em segundos.** O Chest Tracker Plus é um fork do [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) para Minecraft 26.3, que continua o [Chest Tracker](https://modrinth.com/mod/chest-tracker) original do JackFred. Tudo que o port faz continua funcionando, e este fork acrescenta:
+**Ache qualquer item do seu mundo em segundos.** O Chest Tracker Plus é um fork do [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) para Minecraft 26.3, que continua o [Chest Tracker](https://modrinth.com/mod/chest-tracker) original do JackFred. Tudo que o port faz continua funcionando, e este fork acrescenta muito mais.
+
+> ✅ **Funciona em qualquer servidor, no singleplayer ou no multiplayer.** O mod só precisa estar no servidor para os comandos de varredura do mundo.
+
+### 🚀 Começo rápido
+1. Instale a Fabric API, o YACL e este mod. Remova o Chest Tracker original.
+2. Abra seus baús enquanto joga, ou peça para um operador rodar `/chesttracker scan new` para registrar todos os containers do mundo de uma vez.
+3. Aperte **`** (a tecla abaixo do Esc), digite o nome de um item e veja onde ele está.
 
 ### 🔎 Varredura de todos os containers do mundo
 - **`/chesttracker scan new`** (operadores) lê todos os baús, barris e shulker boxes do Overworld, Nether, End e dimensões de mods, direto do mundo salvo, sem carregar chunks.
