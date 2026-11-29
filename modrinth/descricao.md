@@ -1,8 +1,8 @@
 ![Chest Tracker Plus: search an item by name and find its chest](https://raw.githubusercontent.com/BRUNOXUU/ChestTracker-Plus/main/assets/banner.gif)
 
-![Fabric](https://img.shields.io/badge/loader-Fabric-dbd0b4) ![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-62b47a) ![Client and server](https://img.shields.io/badge/side-client%20%2B%20optional%20server-5b8def) ![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue) [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/BRUNOXUU/ChestTracker-Plus)
+![Fabric](https://img.shields.io/badge/loader-Fabric-dbd0b4) ![Minecraft 1.21.5 to 26.3](https://img.shields.io/badge/Minecraft-1.21.5%20to%2026.3-62b47a) ![Client and server](https://img.shields.io/badge/side-client%20%2B%20optional%20server-5b8def) ![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue) [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/BRUNOXUU/ChestTracker-Plus)
 
-**Find any item in your world in seconds.** Chest Tracker Plus is a fork of [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) for Minecraft 26.3, which continues JackFred's original [Chest Tracker](https://modrinth.com/mod/chest-tracker). Everything the port does still works, and this fork adds a lot more.
+**Find any item in your world in seconds.** Chest Tracker Plus is a fork of [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) for Minecraft 1.21.5 to 26.3, which continues JackFred's original [Chest Tracker](https://modrinth.com/mod/chest-tracker). Everything the port does still works, and this fork adds a lot more.
 
 > ✅ **Works on any server, singleplayer or multiplayer.** The mod only needs to be on the server for the world scan commands.
 
@@ -83,6 +83,7 @@ The saved scan lives in `<world>/chesttrackermelhor/containers.dat`.
 - Unopened loot chests are skipped, because their items don't exist until someone opens them.
 - Minecraft doesn't record who placed a block, so the scan can't tell player chests from generated ones. Empty unnamed containers are discarded, as Chest Tracker always does.
 - Client and server need the same version for the scan commands. Everything else works on any server.
+- On 1.21.9 the waypoint shows as a column through walls, without the textured beacon beam.
 </details>
 
 ## 📜 Credits
@@ -93,7 +94,7 @@ The saved scan lives in `<world>/chesttrackermelhor/containers.dat`.
 <details>
 <summary><b>🇧🇷 Em português</b></summary>
 
-**Ache qualquer item do seu mundo em segundos.** O Chest Tracker Plus é um fork do [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) para Minecraft 26.3, que continua o [Chest Tracker](https://modrinth.com/mod/chest-tracker) original do JackFred. Tudo que o port faz continua funcionando, e este fork acrescenta muito mais.
+**Ache qualquer item do seu mundo em segundos.** O Chest Tracker Plus é um fork do [Chest Tracker (Unofficial port)](https://modrinth.com/mod/chest-tracker-port) para Minecraft 1.21.5 a 26.3, que continua o [Chest Tracker](https://modrinth.com/mod/chest-tracker) original do JackFred. Tudo que o port faz continua funcionando, e este fork acrescenta muito mais.
 
 > ✅ **Funciona em qualquer servidor, no singleplayer ou no multiplayer.** O mod só precisa estar no servidor para os comandos de varredura do mundo.
 
@@ -138,6 +139,7 @@ Nova duração de **10 dias** para as memórias, que agora é o padrão. A varre
 - Baús de loot nunca abertos são ignorados, porque os itens ainda não existem.
 - O Minecraft não registra quem colocou um bloco, então a varredura não separa baús de jogadores dos gerados pelo mundo.
 - Cliente e servidor precisam da mesma versão para os comandos de varredura. O resto funciona em qualquer servidor.
+- Na 1.21.9 o waypoint aparece como uma coluna que atravessa paredes, sem a textura do feixe de sinalizador.
 
 ### 📜 Créditos
 Mod original: **JackFred**. Port não oficial: **ponuing**. Alterações deste fork: **BRUNU**. Inclui Where Is It, JackFredLib e Searchables. Achou um bug? [Abra uma issue no GitHub](https://github.com/BRUNOXUU/ChestTracker-Plus/issues).
